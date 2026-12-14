@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Repo** | [LlotdBTZ/MS-Dev-Console](https://github.com/LlotdBTZ/MS-Dev-Console) |
-| **Status** | Active - 3.7.x |
+| **Status** | Active - 3.7.39 |
 | **Stack** | Electron 45, Node.js, Claude Agent SDK, Microsoft Graph, Azure Resource Manager, Exchange Online PowerShell; Windows 10/11 |
 | **More detail** | The repo's README (full diagrams), DEVELOPMENT.md and docs/DECISIONS.md |
 
@@ -25,8 +25,11 @@ lint, CI and release process added.
 - Three assistant modes: Read-only, Approve (every change shows a card with the
   exact change), and Auto-run (still asks for email, client systems and explicit
   questions).
-- Playbook Center: versioned deployment playbooks with Terraform that switches
-  between Commercial and GCC High.
+- Playbook Center: a versioned library of Markdown playbooks the assistant can
+  run against the tenant, including suites that run steps in order. The public
+  repo ships format examples; my own library is kept private.
+- Message search: Ctrl+F finds text in the conversation on screen, and the
+  history picker searches past conversations, using one shared match rule.
 - Encrypted credential vault, per-tenant audit log, and installs that update themselves.
 
 ## Diagrams
@@ -113,4 +116,6 @@ flowchart LR
   Tokens are sent only to the resolved Microsoft endpoint.
 - Text from outside sources (email, alerts, web pages) is treated as untrusted,
   and reading it tightens the approval rules for the rest of the conversation.
+- Conversation search reads only the history of the profile, engine and account
+  on screen, so it can never surface another tenant's conversations.
 - Tenant data stays on the local PC; only code goes to GitHub.

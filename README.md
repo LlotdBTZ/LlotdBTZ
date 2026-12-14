@@ -21,6 +21,6 @@ pipeline over the alternatives.
 | Supply-chain security | SHA-pinned actions, read-only tokens, npm signature checks, hash-locked Python deps, CodeQL, gitleaks, zizmor, OpenSSF Scorecard |
 | Security design | MS Dev Console: per-tenant isolation, an approval gate on every write, DPAPI-encrypted secrets, untrusted-text handling |
 | AI integration | Both use the Claude API or Agent SDK, with structured output, tool gating and fallbacks |
-| Infrastructure as code | Terraform for GitHub repo settings and tag rulesets; Terraform playbooks for Azure |
+| Infrastructure as code | Terraform for GitHub repo settings and tag rulesets |
 | Running in production | systemd services and timers, nightly backups, a memory cap on a 1 GB Pi, self-updating desktop installs |
 | Writing decisions down | Each repo keeps a `docs/DECISIONS.md` with the alternatives considered |
