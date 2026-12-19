@@ -31,7 +31,7 @@ investigations work.
 ### How it fits together
 
 ```mermaid
-flowchart LR
+flowchart TB
     Player(["Player's browser"])
     subgraph Site["Static site (GitHub Pages)"]
         Apps["Mock tools<br/>identity, tickets,<br/>chat, code review"]
